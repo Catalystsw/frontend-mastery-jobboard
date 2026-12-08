@@ -20,6 +20,9 @@ export async function getJobs(filters: JobFilters): Promise<Job[]> {
 }
 
 export async function getJob(id: string): Promise<Job | null> {
+  'use cache'
+  cacheLife('days')
+  cacheTag(`job-${id}`)
   return findJob(id)
 }
 
