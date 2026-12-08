@@ -82,7 +82,7 @@ step is where most of the learning actually happens — not in getting to green.
 | `module-5/autocomplete` | 5 | Search autocomplete: debounce, race conditions, keyboard nav, ARIA combobox | ✅ |
 | `module-5/overlays` | 5 | Apply modal, filter dropdown, tabs, toasts — focus trap, portals, live regions | |
 | `module-6/data-layer` | 6 | TanStack Query + Router: caching, optimistic apply, filters as URL state | |
-| `module-7/next-rendering` | 7 | Next.js port: public SEO pages vs authenticated dashboard, server actions | |
+| `module-7/next-rendering` | 7 | Next.js port: public SEO pages vs authenticated dashboard, server actions | ✅ |
 | `module-8/perf-and-tests` | 8 | Baseline → budget → fix, with Vitest + Playwright + MSW in CI | |
 | `module-9/capstone` | 9 | Assemble everything, wire auth, deploy, write the architecture story | |
 
@@ -158,14 +158,15 @@ it for the right reason.
 |---|---|
 | **React 19** | no UI kit — components are the syllabus |
 | **TypeScript** | `strict` + `noUncheckedIndexedAccess` |
-| **Vite** | honours `PORT` / `HOST` from the environment |
+| **Next.js 16** | the App Router, on this stage. `main` and the earlier stages run on Vite |
 | **Vitest** | `node` for logic, `jsdom` for components |
 | **Testing Library** | tests behaviour, not implementation |
 | **GitHub Actions** | enforces the branch contract on every push |
 
 ```bash
 pnpm dev            # dev server
-pnpm build          # typecheck + production build
+pnpm build          # production build: prints the route table
+pnpm start          # serve that build
 pnpm lint           # style, hooks, and the import boundaries
 pnpm test           # run once
 pnpm test:watch     # watch mode

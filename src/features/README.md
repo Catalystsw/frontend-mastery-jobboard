@@ -1,28 +1,13 @@
-# `src/features` — business subdomains
+# Features
 
-One folder per subdomain of the product. Each is a small application in its own right:
+Business subdomains. Each one owns its reads (`api/`), its writes (`actions.ts`), its
+components and an `index.ts`, the only file the routes in `app/` may import.
 
-```
-features/<subdomain>/
-  api/            the client side of its endpoints
-  components/     its UI
-  hooks/          its state and behaviour
-  index.ts        the front door — the only thing anyone outside may import
-```
+| Feature | Owns |
+|---|---|
+| `jobs` | the listings, a job's page, a company's page, posting and editing a job |
+| `applications` | applying, withdrawing, saving a job, and the seeker's own lists |
+| `auth` | the login form, logging in and out |
 
-Two rules, both enforced by lint:
-
-- **Nothing reaches past `index.ts`.** `@/features/jobs` is legal; `@/features/jobs/components/job-card` is not.
-- **Features never import each other.** Wire them in `src/app`, or push the shared piece
-  down into `domain`, `ui` or `utils`.
-
-Present today:
-
-| Feature | Owns | Course module |
-|---|---|:--:|
-| `jobs` | the listings feed, filters, the detail panel | 5 · 6 |
-| `search` | the autocomplete | 5 |
-| `applications` | applying, and the optimistic update | 6 |
-
-Arriving later: `perf-lab` (module 2 — a deliberately slow page to instrument) and
-`employers` (module 7 — the company dashboard, behind auth).
+Features never import each other. What two of them share lives below: the session check in
+`src/data/session.ts`, the types in `src/domain`.

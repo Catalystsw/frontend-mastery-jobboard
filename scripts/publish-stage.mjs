@@ -14,11 +14,18 @@
  */
 
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
 
-/** Written for the solution branch only. Deleted from `guided` and `start`. */
-const SOLUTION_ONLY = ['NOTES.md']
+/**
+ * Written for the solution branch only. Deleted from `guided` and `start`. A stage adds its
+ * own under `solutionOnly` in stage.config.json: whole files the student creates, which a
+ * `#region` cannot stand for (module 7: proxy.ts, robots.ts, sitemap.ts, the route handler).
+ */
+const stageConfig = existsSync('stage.config.json')
+  ? JSON.parse(readFileSync('stage.config.json', 'utf8'))
+  : {}
+const SOLUTION_ONLY = ['NOTES.md', ...Object.keys(stageConfig.solutionOnly ?? {})]
 
 const stage = process.argv[2]
 

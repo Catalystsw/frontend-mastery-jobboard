@@ -36,7 +36,7 @@
  */
 
 import { readdir, readFile, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { join, extname } from 'node:path'
 
 const args = process.argv.slice(2)
@@ -75,10 +75,15 @@ const DEFAULT_PLACEHOLDER = "throw new Error('Not implemented')"
 const isProtected = (path) => /\.test\.(ts|tsx|js|jsx)$/.test(path) || path.includes('/fixtures/')
 
 async function* walk(dir) {
+  // A stage may own a single file (next.config.ts), not only folders.
+  if (statSync(dir).isFile()) {
+    yield dir
+    return
+  }
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (entry.name === 'node_modules' || entry.name === '.git') continue
+      if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.next') continue
       yield* walk(path)
     } else if (SOURCE_EXTENSIONS.has(extname(entry.name))) {
       yield path

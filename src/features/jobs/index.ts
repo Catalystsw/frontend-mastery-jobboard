@@ -1,11 +1,15 @@
 /**
- * Jobs — the listings feed and the job detail panel.
+ * Jobs — the listings, a job's page, a company's page, and posting a job.
  *
- * The front door of the feature: the composition root imports from here, never from a
- * file inside. Modules 5 and 8 own it.
+ * The front door of the feature: the routes in app/ import from here, never from a file
+ * inside.
  */
 export { JobFilters } from './components/job-filters'
-export { JobList } from './components/job-list'
+export { JobList, JobListSkeleton } from './components/job-list'
 export { JobDetail } from './components/job-detail'
-export { useJobSearch, EMPTY_FILTERS } from './hooks/use-job-search'
-export { fetchJobs } from './api/jobs-api'
+export { PostJobForm } from './components/post-job-form'
+export { getCompanies, getCompany, getFeaturedJobs, getJob, getJobs, getJobsByEmployer } from './api/jobs-api'
+export { editJob, postJob, updateCompanyProfile } from './actions'
+export { EMPTY_FILTERS, parseFilters } from './filters'
+export { formatSalary } from './format'
+export { jobPostingJsonLd, toScriptJson } from './json-ld'

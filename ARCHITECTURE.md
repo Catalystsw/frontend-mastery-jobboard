@@ -73,7 +73,7 @@ would blank out work the student already finished on an earlier stage.
 | `module-5/autocomplete` | `src/features/search/` | ✅ built |
 | `module-5/overlays` | `src/ui/modal/`, `src/ui/dropdown/`, `src/ui/tabs/`, `src/ui/toast/` | |
 | `module-6/data-layer` | `src/features/jobs/api/`, `src/features/applications/`, `src/app/routes.tsx` | |
-| `module-7/next-rendering` | a Next.js port — its own app, not a folder in this one | |
+| `module-7/next-rendering` | a Next.js port — its own app, not a folder in this one: `app/`, `proxy.ts`, `next.config.ts`, `src/features/` | ✅ built |
 | `module-8/perf-and-tests` | `e2e/`, the performance budget config | |
 | `module-9/capstone` | assembles the lot; merges into `main` | |
 

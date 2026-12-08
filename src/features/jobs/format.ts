@@ -38,3 +38,6 @@ export const initials = (name: string) =>
     .join('')
     .slice(0, 2)
     .toUpperCase()
+
+/** A fixed clock, so "3 days ago" is the same in a screenshot, a test and a recording. */
+export const NOW = Date.parse('2026-08-25T09:00:00.000Z')

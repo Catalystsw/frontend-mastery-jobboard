@@ -14,3 +14,4 @@ export type {
 } from './job'
 export type { Employer } from './employer'
 export type { Application } from './application'
+export type { User, ActionState } from './user'

@@ -1,0 +1,18 @@
+{
+  "stage": "module-7/next-rendering",
+  "module": 7,
+  "video": null,
+  "title": "The Next.js port: rendering, caching and server actions",
+  "strip": [
+    "app",
+    "src/features",
+    "next.config.ts"
+  ],
+  "solutionOnly": {
+    "proxy.ts": 7,
+    "app/api/jobs/route.ts": 9,
+    "app/robots.ts": 9,
+    "app/sitemap.ts": 9
+  },
+  "note": "The stage is its own app: the Vite entry is gone and app/ at the repo root is the Next.js App Router. start is not a stub: it is the same job board written the naive way (no cacheComponents, no 'use cache', the session read at the top of the dashboard layout, revalidatePath in the actions), so there is a real build table to read. Every region carries the number of the teaching step that writes it (step-1 to step-9), and the files under solutionOnly exist only from their step on; publish-stage deletes them from start and guided. The behaviour tests pass on all three branches; one test (postJob tells the cache that 'jobs' is out of date) keeps start and guided red."
+}

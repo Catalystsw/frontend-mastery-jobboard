@@ -1,24 +1,12 @@
+import Link from 'next/link'
 import type { Job } from '@/domain'
 import { employerOf } from '@/data/fixtures/employers'
-import { SENIORITY_LABEL, WORK_MODE_LABEL, formatPostedAt, formatSalary, initials } from '../format'
+import { NOW, SENIORITY_LABEL, WORK_MODE_LABEL, formatPostedAt, formatSalary, initials } from '../format'
 
-interface Props {
-  job: Job
-  isSelected: boolean
-  hasApplied: boolean
-  now: number
-  onSelect: (jobId: string) => void
-}
-
-export function JobCard({ job, isSelected, hasApplied, now, onSelect }: Props) {
+export function JobCard({ job }: { job: Job }) {
   const employer = employerOf(job)
   return (
-    <button
-      type="button"
-      className={`job-card${isSelected ? ' is-selected' : ''}`}
-      onClick={() => onSelect(job.id)}
-      aria-current={isSelected}
-    >
+    <Link href={`/jobs/${job.id}`} className="job-card">
       <span className="logo" aria-hidden="true">{initials(employer.name)}</span>
       <span className="job-main">
         <span className="job-title">{job.title}</span>
@@ -35,9 +23,8 @@ export function JobCard({ job, isSelected, hasApplied, now, onSelect }: Props) {
       </span>
       <span className="job-meta">
         <span className="salary">{formatSalary(job.salary)}</span>
-        <span className="posted">{formatPostedAt(job, now)}</span>
-        {hasApplied && <span className="applied-tag">Applied</span>}
+        <span className="posted">{formatPostedAt(job, NOW)}</span>
       </span>
-    </button>
+    </Link>
   )
 }

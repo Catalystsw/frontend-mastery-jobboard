@@ -9,6 +9,7 @@ export const EMPLOYERS: Employer[] = [
   { id: 'e6', name: 'Foodics', logoUrl: null, location: 'Riyadh, Saudi Arabia', employeeCount: 780 },
   { id: 'e7', name: 'Vercel', logoUrl: null, location: 'Remote', employeeCount: 500 },
   { id: 'e8', name: 'Paymob', logoUrl: null, location: 'Cairo, Egypt', employeeCount: 520 },
+  { id: 'e9', name: 'Rasmi', logoUrl: null, location: 'Cairo, Egypt', employeeCount: 12 },
 ]
 
 const employerById = new Map(EMPLOYERS.map((employer) => [employer.id, employer]))
@@ -18,3 +19,6 @@ export const employerOf = (job: Job): Employer => {
   if (!employer) throw new Error(`unknown employer ${job.employerId}`)
   return employer
 }
+
+/** The employer's address on the site: /companies/<slug>. */
+export const slugOf = (employer: Employer): string => employer.name.toLowerCase()

@@ -13,7 +13,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
  *   data     fixtures and the fake server. May use domain.
  *   ui       design-system primitives. May use utils. Knows no business concept.
  *   features business subdomains. May use everything below, never another feature.
- *   app      the composition root. Wires features together. Owns no business logic.
+ *   app      the routes (the Next.js App Router, at the repo root). Wires features
+ *            together. Owns no business logic.
  *
  * Cross-feature imports are banned outright: if two features need to talk, the
  * composition root wires them, or the shared thing belongs in domain / ui / utils.
@@ -25,13 +26,13 @@ const deny = (patterns) => ({
 })
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'node_modules'] },
+  { ignores: ['.next', 'coverage', 'node_modules', 'next-env.d.ts'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
 
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', '*.ts'],
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -42,7 +43,7 @@ export default tseslint.config(
 
   // Nobody reaches past a feature's front door.
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
     rules: deny([
       {
         group: ['@/features/*/*'],
@@ -109,18 +110,6 @@ export default tseslint.config(
       },
       { group: ['@/app/**'], message: 'A feature never imports the composition root.' },
     ]),
-  },
-
-  // typescript-exercises — module 4 practice, not app code. `any` and `@ts-expect-error`
-  // are the subject under test here, not sloppiness, and a type alias declared only so a
-  // student can hover it in the editor is the point, not dead code.
-  {
-    files: ['src/typescript-exercises/**/*.ts'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/no-unused-vars': 'off',
-    },
   },
 
   // Tests describe behaviour, so they are allowed to reach wherever they need to.

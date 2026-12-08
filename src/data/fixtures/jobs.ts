@@ -2,7 +2,7 @@ import type { Job } from '@/domain'
 
 export const JOBS: Job[] = [
   {
-    id: 'j1',
+    id: '1',
     title: 'Senior Frontend Engineer',
     employerId: 'e1',
     location: 'Cairo, Egypt',
@@ -15,7 +15,7 @@ export const JOBS: Job[] = [
     applicantCount: 34,
   },
   {
-    id: 'j2',
+    id: '2',
     title: 'Frontend Engineer, Design Systems',
     employerId: 'e3',
     location: 'Cairo, Egypt',
@@ -28,7 +28,7 @@ export const JOBS: Job[] = [
     applicantCount: 61,
   },
   {
-    id: 'j3',
+    id: '3',
     title: 'Staff Frontend Engineer',
     employerId: 'e7',
     location: 'Remote (EMEA)',
@@ -41,7 +41,7 @@ export const JOBS: Job[] = [
     applicantCount: 128,
   },
   {
-    id: 'j4',
+    id: '4',
     title: 'React Engineer',
     employerId: 'e2',
     location: 'Cairo, Egypt',
@@ -54,7 +54,7 @@ export const JOBS: Job[] = [
     applicantCount: 92,
   },
   {
-    id: 'j5',
+    id: '5',
     title: 'Senior Web Engineer, Checkout',
     employerId: 'e5',
     location: 'Dubai, UAE',
@@ -67,7 +67,7 @@ export const JOBS: Job[] = [
     applicantCount: 47,
   },
   {
-    id: 'j6',
+    id: '6',
     title: 'Frontend Engineer',
     employerId: 'e8',
     location: 'Cairo, Egypt',
@@ -80,7 +80,7 @@ export const JOBS: Job[] = [
     applicantCount: 210,
   },
   {
-    id: 'j7',
+    id: '7',
     title: 'Senior Product Engineer (Frontend)',
     employerId: 'e6',
     location: 'Riyadh, Saudi Arabia',
@@ -93,7 +93,7 @@ export const JOBS: Job[] = [
     applicantCount: 18,
   },
   {
-    id: 'j8',
+    id: '8',
     title: 'Frontend Platform Engineer',
     employerId: 'e4',
     location: 'Giza, Egypt',
@@ -106,7 +106,7 @@ export const JOBS: Job[] = [
     applicantCount: 55,
   },
   {
-    id: 'j9',
+    id: '9',
     title: 'React Native Engineer',
     employerId: 'e2',
     location: 'Cairo, Egypt',
@@ -119,7 +119,7 @@ export const JOBS: Job[] = [
     applicantCount: 73,
   },
   {
-    id: 'j10',
+    id: '10',
     title: 'Frontend Engineer, Growth',
     employerId: 'e5',
     location: 'Remote (Gulf)',
@@ -132,7 +132,7 @@ export const JOBS: Job[] = [
     applicantCount: 26,
   },
   {
-    id: 'j11',
+    id: '11',
     title: 'Junior Frontend Developer',
     employerId: 'e1',
     location: 'Cairo, Egypt',
@@ -145,7 +145,7 @@ export const JOBS: Job[] = [
     applicantCount: 340,
   },
   {
-    id: 'j12',
+    id: '12',
     title: 'Senior TypeScript Engineer',
     employerId: 'e7',
     location: 'Remote (Global)',

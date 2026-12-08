@@ -40,9 +40,11 @@ for (const branch of branches.slice(1)) {
 }
 
 // 1b — the solution's own notes must not have ridden along into the derived branches
-const SOLUTION_ONLY = ['NOTES.md']
 const tracked = (branch, path) =>
   spawnSync('git', ['cat-file', '-e', `${branch}:${path}`]).status === 0
+
+const stageConfig = JSON.parse(git('show', `${branches[0]}:stage.config.json`))
+const SOLUTION_ONLY = ['NOTES.md', ...Object.keys(stageConfig.solutionOnly ?? {})]
 
 for (const path of SOLUTION_ONLY) {
   for (const branch of branches.slice(1)) {
