@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { updateTag } from 'next/cache'
 import type { ActionState } from '@/domain'
 import { deleteApplication, insertApplication, toggleSaved } from '@/data/server/applications-server'
 import { findJob } from '@/data/server/jobs-server'
@@ -30,7 +30,8 @@ export async function apply(_previous: ActionState, form: FormData): Promise<Act
   const isNew = await insertApplication(user.id, jobId)
   if (!isNew) return { error: 'You have already applied to this job.' }
 
-  revalidatePath('/dashboard')
+  updateTag(`user-${user.id}`) // the dashboard's lists
+  updateTag(`job-${jobId}`) // the applicant count on the job's page
   return { ok: 'Application sent' }
 }
 
@@ -40,7 +41,8 @@ export async function withdraw(form: FormData): Promise<void> {
   if (!jobId) throw new Error('This job no longer exists.')
 
   await deleteApplication(user.id, jobId)
-  revalidatePath('/dashboard')
+  updateTag(`user-${user.id}`)
+  updateTag(`job-${jobId}`)
 }
 
 /** Saves the job, or removes it if it was already saved. */
@@ -52,6 +54,6 @@ export async function saveJob(_previous: ActionState, form: FormData): Promise<A
   if (!jobId) return { error: 'This job no longer exists.' }
 
   const isSaved = await toggleSaved(user.id, jobId)
-  revalidatePath('/dashboard')
+  updateTag(`user-${user.id}`)
   return { ok: isSaved ? 'Saved' : 'Removed' }
 }
