@@ -1,3 +1,4 @@
+import { cacheLife } from 'next/cache'
 import Link from 'next/link'
 import { JobList, getFeaturedJobs } from '@/features/jobs'
 
@@ -17,6 +18,8 @@ export default function HomePage() {
 }
 
 async function FeaturedJobs() {
+  'use cache'
+  cacheLife('hours')
   const jobs = await getFeaturedJobs()
   return <JobList jobs={jobs} />
 }
