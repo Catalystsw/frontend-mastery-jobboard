@@ -27,13 +27,19 @@ export async function getJob(id: string): Promise<Job | null> {
 }
 
 export async function getCompanies(): Promise<Employer[]> {
+  'use cache'
+  cacheTag('companies')
   return listEmployers()
 }
 
 export async function getCompany(slug: string): Promise<Employer | null> {
+  'use cache'
+  cacheTag(`company-${slug}`)
   return findEmployerBySlug(slug)
 }
 
 export async function getJobsByEmployer(employerId: string): Promise<Job[]> {
+  'use cache'
+  cacheTag('jobs')
   return findJobsByEmployer(employerId)
 }
