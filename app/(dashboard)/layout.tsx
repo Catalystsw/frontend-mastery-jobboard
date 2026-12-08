@@ -1,14 +1,22 @@
-import type { ReactNode } from 'react'
+import type { Metadata } from 'next'
+import { Suspense, type ReactNode } from 'react'
 import { verifySession } from '@/data/session'
 import { logout } from '@/features/auth'
 
-export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const user = await verifySession()
+// Private pages: no search engine should list them.
+export const metadata: Metadata = {
+  title: 'Dashboard',
+  robots: { index: false, follow: false },
+}
+
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="dash-head">
         <h1 className="page-title">Dashboard</h1>
-        <p className="hint">Signed in as {user.name}</p>
+        <Suspense fallback={<p className="hint">Checking your session…</p>}>
+          <SignedInAs />
+        </Suspense>
         <form action={logout}>
           <button type="submit" className="ghost-button">Log out</button>
         </form>
@@ -16,4 +24,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       {children}
     </>
   )
+}
+
+// The cookie is only known when a request arrives. Inside <Suspense>, only this line waits for it.
+async function SignedInAs() {
+  const user = await verifySession()
+  return <p className="hint">Signed in as {user.name}</p>
 }

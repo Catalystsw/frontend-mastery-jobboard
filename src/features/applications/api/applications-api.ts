@@ -1,4 +1,5 @@
 import 'server-only'
+import { cacheTag } from 'next/cache'
 import type { Job } from '@/domain'
 import {
   listApplications,
@@ -23,9 +24,13 @@ export async function getMySavedJobs(): Promise<Job[]> {
 }
 
 async function applicationsOf(userId: string) {
+  'use cache'
+  cacheTag(`user-${userId}`)
   return listApplications(userId)
 }
 
 async function savedJobsOf(userId: string) {
+  'use cache'
+  cacheTag(`user-${userId}`)
   return listSavedJobs(userId)
 }
