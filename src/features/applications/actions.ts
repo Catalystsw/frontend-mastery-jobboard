@@ -1,9 +1,6 @@
 'use server'
 
-// #placeholder import { revalidatePath } from 'next/cache'
-// #region solution step-8
-import { updateTag } from 'next/cache'
-// #endregion
+import { revalidatePath } from 'next/cache'
 import type { ActionState } from '@/domain'
 import { deleteApplication, insertApplication, toggleSaved } from '@/data/server/applications-server'
 import { findJob } from '@/data/server/jobs-server'
@@ -33,11 +30,7 @@ export async function apply(_previous: ActionState, form: FormData): Promise<Act
   const isNew = await insertApplication(user.id, jobId)
   if (!isNew) return { error: 'You have already applied to this job.' }
 
-  // #placeholder revalidatePath('/dashboard')
-  // #region solution step-8
-  updateTag(`user-${user.id}`) // the dashboard's lists
-  updateTag(`job-${jobId}`) // the applicant count on the job's page
-  // #endregion
+  revalidatePath('/dashboard')
   return { ok: 'Application sent' }
 }
 
@@ -47,11 +40,7 @@ export async function withdraw(form: FormData): Promise<void> {
   if (!jobId) throw new Error('This job no longer exists.')
 
   await deleteApplication(user.id, jobId)
-  // #placeholder revalidatePath('/dashboard')
-  // #region solution step-8
-  updateTag(`user-${user.id}`)
-  updateTag(`job-${jobId}`)
-  // #endregion
+  revalidatePath('/dashboard')
 }
 
 /** Saves the job, or removes it if it was already saved. */
@@ -63,9 +52,6 @@ export async function saveJob(_previous: ActionState, form: FormData): Promise<A
   if (!jobId) return { error: 'This job no longer exists.' }
 
   const isSaved = await toggleSaved(user.id, jobId)
-  // #placeholder revalidatePath('/dashboard')
-  // #region solution step-8
-  updateTag(`user-${user.id}`)
-  // #endregion
+  revalidatePath('/dashboard')
   return { ok: isSaved ? 'Saved' : 'Removed' }
 }

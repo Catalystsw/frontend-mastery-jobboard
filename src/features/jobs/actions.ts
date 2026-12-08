@@ -1,9 +1,6 @@
 'use server'
 
-// #placeholder import { revalidatePath } from 'next/cache'
-// #region solution step-8
-import { updateTag } from 'next/cache'
-// #endregion
+import { revalidatePath } from 'next/cache'
 import type { ActionState } from '@/domain'
 import { findEmployerBySlug, updateEmployer } from '@/data/server/employers-server'
 import { findJob, insertJob, updateJob } from '@/data/server/jobs-server'
@@ -30,10 +27,7 @@ export async function postJob(_previous: ActionState, form: FormData): Promise<A
   if (!input.ok) return { error: input.error }
 
   const job = await insertJob({ ...input.data, employerId: company.id })
-  // #placeholder revalidatePath('/dashboard')
-  // #region solution step-8
-  updateTag('jobs') // every cached list of jobs is out of date from this moment
-  // #endregion
+  revalidatePath('/dashboard')
   return { ok: `Posted: ${job.title}` }
 }
 
@@ -48,11 +42,7 @@ export async function editJob(form: FormData): Promise<void> {
   if (!title.ok) throw new Error(title.error)
 
   await updateJob(id, { title: title.data })
-  // #placeholder revalidatePath('/dashboard')
-  // #region solution step-8
-  updateTag(`job-${id}`) // the job's own page
-  updateTag('jobs') // and the lists that show its title
-  // #endregion
+  revalidatePath('/dashboard')
 }
 
 export async function updateCompanyProfile(form: FormData): Promise<void> {
@@ -65,8 +55,5 @@ export async function updateCompanyProfile(form: FormData): Promise<void> {
   }
 
   await updateEmployer(company.id, { location, employeeCount })
-  // #placeholder revalidatePath(`/companies/${user.companySlug}`)
-  // #region solution step-8
-  updateTag(`company-${user.companySlug}`)
-  // #endregion
+  revalidatePath(`/companies/${user.companySlug}`)
 }

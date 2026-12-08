@@ -1,8 +1,4 @@
 import 'server-only'
-// #placeholder
-// #region solution step-6
-import { cacheTag } from 'next/cache'
-// #endregion
 import type { Job } from '@/domain'
 import {
   listApplications,
@@ -27,19 +23,9 @@ export async function getMySavedJobs(): Promise<Job[]> {
 }
 
 async function applicationsOf(userId: string) {
-  // #placeholder
-  // #region solution step-6
-  'use cache'
-  cacheTag(`user-${userId}`)
-  // #endregion
   return listApplications(userId)
 }
 
 async function savedJobsOf(userId: string) {
-  // #placeholder
-  // #region solution step-6
-  'use cache'
-  cacheTag(`user-${userId}`)
-  // #endregion
   return listSavedJobs(userId)
 }

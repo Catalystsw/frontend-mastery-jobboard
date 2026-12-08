@@ -1,7 +1,3 @@
-// #placeholder
-// #region solution step-2
-import { cacheLife } from 'next/cache'
-// #endregion
 import Link from 'next/link'
 import { JobList, getFeaturedJobs } from '@/features/jobs'
 
@@ -21,11 +17,6 @@ export default function HomePage() {
 }
 
 async function FeaturedJobs() {
-  // #placeholder
-  // #region solution step-2
-  'use cache'
-  cacheLife('hours')
-  // #endregion
   const jobs = await getFeaturedJobs()
   return <JobList jobs={jobs} />
 }
