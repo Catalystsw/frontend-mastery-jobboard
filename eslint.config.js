@@ -9,7 +9,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
  * from the layers above:
  *
  *   utils    framework-free. Imports nothing from src at all.
- *   domain   the shared language. Types only, no dependencies.
+ *   domain   the shared language. zod schemas and the types derived from them. Depends on zod only.
  *   data     fixtures and the fake server. May use domain.
  *   ui       design-system primitives. May use utils. Knows no business concept.
  *   features business subdomains. May use everything below, never another feature.
@@ -68,7 +68,8 @@ export default tseslint.config(
     },
   },
 
-  // domain — the shared language. Types only, and it depends on nobody.
+  // domain — the shared language: zod schemas and the types derived from them. Its one
+  // dependency is zod, a package, so the rule only has to keep src out.
   {
     files: ['src/domain/**/*.ts'],
     rules: deny([

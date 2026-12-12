@@ -1,0 +1,10 @@
+{
+  "stage": "module-4/domain-types",
+  "module": 4,
+  "video": null,
+  "title": "The typed domain",
+  "strip": [
+    "src/domain"
+  ],
+  "note": "The stage owns src/domain (ARCHITECTURE.md). start is main's domain as it was: the hand-written types, with every schema a z.never() stub that accepts nothing, so the app still compiles and every schema test fails. RequestState starts as the boolean version it replaces. Outside the folder, features/jobs/api/jobs-api.ts (module 6's path) calls parseJobs at the boundary; it is not stripped, so on start the board's search hits the student's unimplemented parser. No test outside src/domain depends on it."
+}
