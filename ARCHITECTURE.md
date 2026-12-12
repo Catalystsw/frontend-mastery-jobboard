@@ -25,7 +25,7 @@ it does not get caught in review.
                      ├──────────────────────────────────────────┤
   data               │ fixtures + the fake server                │  below the UI
                      ├──────────────────────────────────────────┤
-  domain             │ Job · Employer · Application · filters    │  types only, no dependencies
+  domain             │ Job · Employer · Application · filters    │  schemas + derived types, zod only
                      ├──────────────────────────────────────────┤
   utils              │ debounce · throttle · deepClone · …       │  framework-free, imports nothing
                      └──────────────────────────────────────────┘
@@ -34,7 +34,7 @@ it does not get caught in review.
 | Folder | What belongs here | What must never be here |
 |---|---|---|
 | `src/utils` | The interview utility library. Plain functions, no React, no imports from `src`. | Anything that knows what a `Job` is. |
-| `src/domain` | The shared language of the product, as types. | Logic, defaults, fixtures, `zod` schemas *(module 4 adds those beside it, not in it)*. |
+| `src/domain` | The shared language of the product: one `zod` schema per shape with its type derived by `z.infer`, and the small pure functions over those shapes (`parseAtBoundary`, `assertNever`, `matchRequest`, `describeApplication`). | Fetching, React, fixtures, an import from anywhere else in `src`, or a type written by hand beside the schema that already says it. |
 | `src/data` | `fixtures/` — realistic seed data. `server/` — the fake backend: latency, aborts, out-of-order responses. | Any import from `ui`, `features` or `app`. |
 | `src/ui` | Design-system primitives. They take props and emit events. | The words job, employer or application. |
 | `src/features` | Business subdomains. Each owns its `api/`, `components/`, `hooks/` and an `index.ts`. | An import from another feature. |
@@ -68,7 +68,7 @@ would blank out work the student already finished on an earlier stage.
 |---|---|:--:|
 | `module-2/browser-lab` | `src/features/perf-lab/` | ✅ built |
 | `module-3/utils` | `src/utils/` | ✅ built |
-| `module-4/domain-types` | `src/domain/` | |
+| `module-4/domain-types` | `src/domain/` | ✅ built |
 | `module-5/feed-ui` | `src/features/jobs/components/`, `src/features/jobs/hooks/` | ✅ built |
 | `module-5/autocomplete` | `src/features/search/` | ✅ built |
 | `module-5/overlays` | `src/ui/modal/`, `src/ui/dropdown/`, `src/ui/tabs/`, `src/ui/toast/` | |
@@ -88,8 +88,11 @@ The shape above is designed so that no module has to move another module's files
 
 - **Module 2** adds `features/perf-lab/` — a deliberately slow page to instrument. It is the
   one feature that exists to be measured, not shipped.
-- **Module 4** replaces the hand-written types in `domain/` with schema-derived ones, and
-  puts the validators next to them. The folder's boundary does not change.
+- **Module 4** replaces the hand-written types in `domain/` with schema-derived ones: each
+  file holds a shape's schema and the type `z.infer` derives from it, so the validator and the
+  type are one definition. The folder's boundary does not change. The one line outside it is
+  the `parseJobs` call in `features/jobs/api/jobs-api.ts`, which module 6 keeps when that file
+  becomes a real fetch.
 - **Module 5** adds the listings feed in `features/jobs/components/feed/`, the page the
   profiler lesson measures and fixes, and creates `ui/` for real: `ui/modal`,
   `ui/dropdown`, `ui/tabs`, `ui/toast`, plus the search box in `features/search/`.
