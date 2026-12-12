@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Frontend Mastery \u2014 the job board built across the program. One repo, three branches per stage.",
+  "description": "Frontend Mastery — the job board built across the program. One repo, three branches per stage.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -36,5 +36,8 @@
     "vite": "^8.2.2",
     "vitest": "^2.1.8"
   },
-  "packageManager": "pnpm@11.10.0"
+  "packageManager": "pnpm@11.10.0",
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
 }
