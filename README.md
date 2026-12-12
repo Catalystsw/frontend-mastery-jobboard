@@ -77,7 +77,7 @@ step is where most of the learning actually happens — not in getting to green.
 | `module-1/setup` | 1 | The workspace, the three-branch workflow, and the scorer that turns your diagnostic marks into the module to open first | ✅ |
 | `module-2/browser-lab` | 2 | Instrument a slow page: windowing, frame-aligned handlers, read/write batching, and a measurement you can show | ✅ |
 | `module-3/utils` | 3 | The utility library: `debounce`, `throttle`, `deepClone`, `EventEmitter` | ✅ |
-| `module-4/domain-types` | 4 | Typed domain model, discriminated states, schema validation, typed API client | |
+| `module-4/domain-types` | 4 | Typed domain model, discriminated states, schema validation, typed API client | ✅ |
 | `module-5/feed-ui` | 5 | The listings feed in React: built the obvious way, profiled, fixed by moving state down | ✅ |
 | `module-5/autocomplete` | 5 | Search autocomplete: debounce, race conditions, keyboard nav, ARIA combobox | ✅ |
 | `module-5/overlays` | 5 | Apply modal, filter dropdown, tabs, toasts — focus trap, portals, live regions | |
@@ -130,7 +130,7 @@ src/
   app/           the composition root — wires features together, owns no business logic
   features/      business subdomains: jobs · search · applications
   ui/            design-system primitives (module 5 onward)
-  domain/        Job, Employer, Application — the shared language, types only
+  domain/        Job, Employer, Application — the shared language, zod schemas + derived types
   data/          fixtures/ seed data · server/ the fake backend
   utils/         the interview utility library — framework-free
   styles/        global stylesheet and tokens
@@ -158,6 +158,7 @@ it for the right reason.
 |---|---|
 | **React 19** | no UI kit — components are the syllabus |
 | **TypeScript** | `strict` + `noUncheckedIndexedAccess` |
+| **zod** | schemas at the boundary, types derived with `z.infer` |
 | **Vite** | honours `PORT` / `HOST` from the environment |
 | **Vitest** | `node` for logic, `jsdom` for components |
 | **Testing Library** | tests behaviour, not implementation |
