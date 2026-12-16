@@ -48,6 +48,12 @@ One stage turns this round: `module-5/feed-ui` is a refactor, so its `start` is 
 built the obvious way, not a stub. Its behaviour tests are green on all three branches, and one
 test, the profiler's finding, stays red until the state moves.
 
+`module-7/next-rendering` is a refactor too, and it has `steps` in place of `guided`. Its
+`start` is the job board already ported to the Next.js App Router the way a first port is
+written, and it runs; one test is red, the cache invalidation after posting a job. `steps` is
+`start` plus one commit per step of the lesson, nine in all, so `git log` walks you through
+it. `solution` is the finished port with all 53 tests green, plus `NOTES.md`.
+
 ### The loop
 
 ```bash
@@ -82,7 +88,7 @@ step is where most of the learning actually happens — not in getting to green.
 | `module-5/autocomplete` | 5 | Search autocomplete: debounce, race conditions, keyboard nav, ARIA combobox | ✅ |
 | `module-5/overlays` | 5 | Apply modal, filter dropdown, tabs, toasts — focus trap, portals, live regions | |
 | `module-6/data-layer` | 6 | TanStack Query + Router: caching, optimistic apply, filters as URL state | |
-| `module-7/next-rendering` | 7 | Next.js port: public SEO pages vs authenticated dashboard, server actions | |
+| `module-7/next-rendering` | 7 | Next.js port: public SEO pages vs authenticated dashboard, server actions | ✅ |
 | `module-8/perf-and-tests` | 8 | Baseline → budget → fix, with Vitest + Playwright + MSW in CI | |
 | `module-9/capstone` | 9 | Assemble everything, wire auth, deploy, write the architecture story | |
 
